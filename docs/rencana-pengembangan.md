@@ -38,7 +38,7 @@ Wajib duluan karena fase lain bergantung padanya. Satu branch per fungsi, merge 
 | F0-6 | `feat/audit-log` | Audit log + halaman viewer admin | Belum mulai |
 | F0-7 | `refactor/storage-service` | Abstraksi penyimpanan file (Mongo → S3/R2) | Belum mulai |
 | F0-8 | `perf/pagination-indexes` | Paginasi sisi server + indeks Mongo | Belum mulai |
-| F0-9 | `chore/observability` | Log terstruktur, health check, Sentry | Belum mulai |
+| F0-9 | `chore/observability` | Log terstruktur, health check, Sentry | Sebagian: Sentry (butir 3) selesai di `chore/sentry` |
 | F0-10 | `test/e2e-playwright` | Tes E2E frontend di CI | Belum mulai |
 
 ### Hasil F0-1 s.d. F0-3 (ringkas)
@@ -94,6 +94,7 @@ Dependensi: F0-5 (filter `deleted_at` ikut di query). Risiko: perubahan bentuk r
 1. Middleware ID permintaan + log JSON (metode, path, status, durasi, `user_id`, `request_id`); level lewat env `LOG_LEVEL`.
 2. `GET /api/health` (cek koneksi DB) untuk health check Railway; handler galat global dengan format JSON konsisten.
 3. Sentry opsional (`SENTRY_DSN`; `sentry-sdk[fastapi]`) dengan penyamaran PII (email, password, token); Sentry frontend opsional.
+Catatan butir 3: memakai `sentry-sdk==3.1.0` (integrasi FastAPI sudah otomatis, tanpa extra `[fastapi]`) dan `@sentry/react`; lihat `backend/observability.py` dan `frontend/src/sentry.js`.
 Verifikasi: tes untuk header `X-Request-ID` dan `/health`; tanpa DSN aplikasi berjalan normal. Risiko: kecil; semua opsional via env.
 
 ### F0-10 `test/e2e-playwright` — tes E2E frontend

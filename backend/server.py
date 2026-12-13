@@ -8,6 +8,7 @@ from starlette.middleware.cors import CORSMiddleware
 
 from core import db, logger
 from database import close_client
+from observability import init_sentry
 from routers import (
     health,
     auth,
@@ -28,6 +29,9 @@ from routers import (
     notifications,
     dashboard,
 )
+
+# Before the app is built, so Sentry's FastAPI integration sees every request. No-op without SENTRY_DSN.
+init_sentry()
 
 app = FastAPI(title="EduCentre API")
 api = APIRouter(prefix="/api")
