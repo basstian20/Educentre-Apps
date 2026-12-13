@@ -92,6 +92,15 @@ with the console mailer and must stay off in production.
 
 ---
 
+## Error reporting
+
+Both apps report errors to Sentry when a DSN is set, and do nothing without one. The API reads `SENTRY_DSN`
+(see `backend/observability.py`); the web app reads `REACT_APP_SENTRY_DSN` at build time (`frontend/src/sentry.js`).
+Little is sent on purpose: no user details, IP addresses, cookies or request bodies, emails and reset tokens are
+masked, only `WARNING` and above leave the API, and 10% of requests are traced outside development.
+
+---
+
 ## Testing
 
 ```bash
